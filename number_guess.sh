@@ -40,4 +40,13 @@ do
   read GUESS
 done
 
-GUESS_COUNT=$((GUESS_
+echo "You guessed it in $GUESS_COUNT tries. The secret number was $SECRET_NUMBER. Nice job!"
+
+if [[ -z $USER_ID ]]
+then
+  UPDATE_GAME_RESULT=$($PSQL "UPDATE users SET games_played = 1, best_game = $GUESS_COUNT WHERE username='$USERNAME'")
+else
+  NEW_GAMES_PLAYED=$((GAMES_PLAYED + 1))
+  if [[ -z $BEST_GAME || $GUESS_COUNT -lt $BEST_GAME ]]
+  then
+    UPDATE_GAME_RESULT=$($PSQL "UPDATE users SET games_played = $NEW_GAMES_PLAYED, best_game = $GUESS_COUNT WHERE user_id=$USER_ID")
