@@ -28,13 +28,14 @@ do
   if [[ ! $GUESS =~ ^[0-9]+$ ]]
   then
     echo "That is not an integer, guess again:"
-elif [[ $GUESS -lt $SECRET_NUMBER ]]   # guess is lower than secret
-then
-  echo "It's higher than that, guess again:"   # correct: tell them to go higher
-elif [[ $GUESS -gt $SECRET_NUMBER ]]   # guess is higher than secret
-then
-  echo "It's lower than that, guess again:"    # correct: tell them to go lower
-  
+  elif [[ $GUESS -lt $SECRET_NUMBER ]]
+  then
+    GUESS_COUNT=$((GUESS_COUNT + 1))
+    echo "It's higher than that, guess again:"
+  elif [[ $GUESS -gt $SECRET_NUMBER ]]
+  then
+    GUESS_COUNT=$((GUESS_COUNT + 1))
+    echo "It's lower than that, guess again:"
   fi
 
   read GUESS
